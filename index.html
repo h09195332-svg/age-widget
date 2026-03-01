@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Age Widget</title>
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.widget{
+background:#222;
+padding:25px;
+border-radius:20px;
+text-align:center;
+width:220px;
+box-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+input{
+margin-top:10px;
+padding:5px;
+}
+
+button{
+margin-top:10px;
+padding:6px 10px;
+border:none;
+background:#4CAF50;
+color:white;
+border-radius:6px;
+}
+
+.age{
+margin-top:15px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+<h3>Age Widget</h3>
+
+<input type="date" id="dob">
+
+<br>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="age" id="result"></div>
+</div>
+
+<script>
+
+function calc(){
+
+let dob=new Date(document.getElementById("dob").value);
+
+let today=new Date();
+
+let years=today.getFullYear()-dob.getFullYear();
+
+let months=today.getMonth()-dob.getMonth();
+
+let days=today.getDate()-dob.getDate();
+
+if(days<0){
+months--;
+days+=30;
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+document.getElementById("result").innerHTML=
+years+" Years<br>"+months+" Months<br>"+days+" Days";
+
+}
+
+</script>
+
+</body>
+</html>
